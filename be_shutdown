@@ -1,0 +1,45 @@
+alias: Smoke / Fire Detected - Open Garage - Shutdown Tesla Battery
+description: ""
+triggers:
+  - type: smoke
+    device_id: <device_id>
+    entity_id: <entity_id>
+    domain: binary_sensor
+    trigger: device
+    for:
+      hours: 0
+      minutes: 1
+      seconds: 0
+    enabled: true
+  - type: turned_on
+    device_id: <device_id>
+    entity_id: <entity_id>
+    domain: binary_sensor
+    trigger: device
+conditions: []
+actions:
+  - type: toggle
+    device_id: <device_id>
+    entity_id: <entity_id>
+    domain: switch
+    enabled: true
+  - action: notify.persistent_notification
+    metadata: {}
+    data:
+      message: SMOKE / FIRE DETECTED IN GARAGE - ROLLER DOOR OPENED / SYSTEM SHUTDOWN
+  - action: button.press
+    metadata: {}
+    target:
+      entity_id: button.battery_emulator_pause_charge_discharge
+    data: {}
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 5
+      milliseconds: 0
+  - action: button.press
+    metadata: {}
+    target:
+      entity_id: button.battery_emulator_open_contactors
+    data: {}
+mode: single
